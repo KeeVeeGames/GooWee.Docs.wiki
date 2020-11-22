@@ -74,7 +74,7 @@ To use DataContexts in binding, there are two [macro](https://github.com/GameMak
 var access = bind_access(array_func(), out[0]);
 ```
 
-Which is basically a wrapper for array_func()[0]. You should always use `out` to access DataContext. You can also chain accessors, so you may do something like:
+Which is doing an equivalent for `array_func()[0]`. You should always use `out` to access DataContext. You can also chain accessors, so you may do something like:
 
 ```js
 var access = bind_access(wow_func(), out[| 1][# 2, 3]().wow);
@@ -82,7 +82,7 @@ var access = bind_access(wow_func(), out[| 1][# 2, 3]().wow);
 
 To get a value from a function returning a list of grids of methods that return structs (wow!).
 
-Using that access functions in Data Binding is pretty straightforward. Here is an example of binding `some_thing.value` to the top margin of a Label control:
+Using of that access functions in Data Binding is pretty straightforward. Here is an example of binding `some_thing.value` to the top margin of a Label control:
 
 ```js
 bind = new DataBind(bind_setter(some_thing.value), bind_access(bind_property(label_name, margin), out.top.value));
