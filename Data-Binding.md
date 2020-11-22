@@ -11,9 +11,9 @@ You'll need to specify setter and getter functions in arguments of `DataBind(tar
 bind = new DataBind(function(value) { some_thing.value = value; }, function() { return other_thing.value; });
 ```
 
-This will bind `some_thing.value` to `other_thing.value`. By calling `bind.update()` after you change `other_thing.value`, it will invoke getter and setter functions respectfully which result the calling of `some_thing.value = other_thing.value` code.
+This will bind `some_thing.value` to `other_thing.value`. By calling `bind.update()` after you change `other_thing.value`, it will invoke getter and setter functions respectfully which result the calling of `some_thing.value = other_thing.value` equivalent code.
 
-In getter and setter you can recieve and modify any values you like even inside nested data structures or by functions:
+In getter and setter you can receive and modify any values you like even inside nested data structures or by functions:
 
 ```js
 bind = new DataBind(
