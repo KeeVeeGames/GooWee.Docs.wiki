@@ -43,7 +43,7 @@ bind = new gw_DataBind(function(value) { some_thing.value = value; }, function()
 ## Helper macro functions
 You also have some helper macro functions (only for [GMEdit](https://github.com/GameMakerDiscord/GMEdit) users, as it's using [#mfunc](https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23mfunc-magic) magic) for simpler and cleaner Data Binding, such as `bind_property`, `bind_getter`, `bind_setter` and some others that will be described in the next section.
 
-`bind_property(ref, func)` is used for accessing GooWee Controls' properties as source or target of bindings, so if you do:
+`bind_property(ref, func)` is used for accessing GooWee Controls' properties as a source or target of bindings, so if you do:
 
 ```js
 bind = new DataBind(bind_property(label_name, text), function() { return other_thing.value; });
@@ -51,13 +51,13 @@ bind = new DataBind(bind_property(label_name, text), function() { return other_t
 
 It will bind `label_name.text` property to `other_thing.value`. For non-GMEdit users: `bind_property` is a wrapper around `method(control_name, control_name.property)`.
 
-`bind_getter(value)` is a shortcut for common getter function, so insted of writting `function() { return other_thing.value }` like in example above you may write:
+`bind_getter(value)` is a shortcut for common getter function, so instead of writing `function() { return other_thing.value }` like in example above you may write:
 
 ```js
 bind = new DataBind(bind_property(label_name, text), bind_getter(other_thing.value));
 ```
 
-`bind_setter(value)` is a same thing, but for setter function, so the very first example on this page may be rewritten shorter as:
+`bind_setter(value)` is the same thing, but for setter function, so the very first example on this page may be rewritten shorter as:
 
 ```js
 bind = new DataBind(bind_setter(some_thing.value), bind_getter(other_thing.value));
@@ -66,7 +66,7 @@ bind = new DataBind(bind_setter(some_thing.value), bind_getter(other_thing.value
 ## DataContext
 There is also a concept of DataContext. DataContext is a function that returns some data of complex type such as instance, struct, array, ds_* or function (basically anything that had an accessor, either dot or brackets, plus parentheses) that can't be accessed directly for some reason. `bind_poperty` for example is DataContext because it is a function returning properties of Controls which may be structs in some cases.
 
-To use DataContexts in binding there are two [macro](https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23mfunc-magic) helper functions in GooWee: `bind_access` and `bind_mutate` for getter and setter.
+To use DataContexts in binding, there are two [macro](https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23mfunc-magic) helper functions in GooWee: `bind_access` and `bind_mutate` for getter and setter.
 
 `bind_access(datacontext, datapointer)` is a getter for DataContext values. For example, to access a 0s element of array returned by some function you do:
 
@@ -74,7 +74,7 @@ To use DataContexts in binding there are two [macro](https://github.com/GameMake
 var access = bind_access(array_func(), out[0]);
 ```
 
-Which is basically a wrapper for array_func()[0]. You should always use `out` to access DataContext. You can also chain accessors, so you may do somethng like:
+Which is basically a wrapper for array_func()[0]. You should always use `out` to access DataContext. You can also chain accessors, so you may do something like:
 
 ```js
 var access = bind_access(wow_func(), out[| 1][# 2, 3]().wow);
@@ -88,7 +88,7 @@ Using that access functions in Data Binding is pretty straightforward. Here is a
 bind = new DataBind(bind_setter(some_thing.value), bind_access(bind_property(label_name, margin), out.top.value));
 ```
 
-`bind_mutate(datacontext, datapointer)` is a same thing but as a setter of DataContext values. So for example to bind Control's width to some value you do:
+`bind_mutate(datacontext, datapointer)` is the same thing but as a setter of DataContext values. So for example to bind Control's width to some value you do:
 
 ```js
 bind = new DataBind(bind_mutate(bind_property(label_name, size), out.width.value), bind_getter(other_thing.value));
