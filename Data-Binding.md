@@ -1,4 +1,4 @@
-Data Binding in GooWee is based on the concept of function objects (occasionally known as callbacks, first-class functions, functors, or delegates). In GML you can pass a function reference as a parameter in another function that is providing this behaviour.
+Data Binding in GooWee is based on the concept of function objects (occasionally known as callbacks, first-class functions, functors, or delegates). In GML you can pass a function reference as a parameter in another function, that is providing this behaviour.
 
 There is a class named `DataBind` receiving two functions in arguments `target_setter` and `source_getter`. `target_setter` should be a one-argument function that modifies the data of some entity you want, based on this argument. `source_getter` should be a no-argument function that returns some data from other entity. More will be explained in the next sections.
 
